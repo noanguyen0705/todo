@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Công Việc (Todo App)</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; display: flex; justify-content: center; padding: 40px 15px; }
+        .container { background: #fff; width: 100%; max-width: 550px; padding: 25px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #333; margin-top: 0; }
+        .stats { display: flex; justify-content: space-around; background: #eef2f7; padding: 10px; border-radius: 6px; margin-bottom: 20px; font-weight: bold; color: #444; }
+        form.add-form { display: flex; gap: 8px; margin-bottom: 20px; }
+        input[type="text"] { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        select { padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .btn-add { background: #28a745; color: white; }
+        ul { list-style: none; padding: 0; margin: 0; }
+        li { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid #eee; }
+        .done { text-decoration: line-through; color: #888; }
+        .badge { font-size: 12px; padding: 3px 8px; border-radius: 12px; margin-left: 8px; color: white; }
+        .Cao { background: #dc3545; }
+        .Trung-bình { background: #ffc107; color: #333; }
+        .Thấp { background: #17a2b8; }
+        .actions { display: flex; gap: 5px; }
+        .btn-toggle { background: #007bff; color: white; padding: 6px 10px; font-size: 12px; }
+        .btn-delete { background: #dc3545; color: white; padding: 6px 10px; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Danh Sách Công Việc</h2>
+        
+        <div class="stats">
+            <span>Tổng: <%= total %></span>
+            <span>Đã xong: <%= completed %></span>
+            <span>Còn lại: <%= remaining %></span>
+        </div>
+
+        <form class="add-form" action="/add" method="POST">
+            <input type="text" name="title" placeholder="Nhập công việc cần làm..." required>
+            <select name="priority">
+                <option value="Thấp">Thấp</option>
+                <option value="Trung bình" selected>Trung bình</option>
+                <option value="Cao">Cao</option>
+            </select>
+            <button type="submit" class="btn-add">Thêm</button>
+        </form>
+
+        <ul>
+            <% todos.forEach(todo => { %>
+                <li>
+                    <div>
+                        <span class="<%= todo.completed ? 'done' : '' %>"><%= todo.title %></span>
+                        <span class="badge <%= todo.priority.replace(' ', '-') %>"><%= todo.priority %></span>
+                    </div>
+                    <div class="actions">
+                        <form action="/toggle/<%= todo.id %>" method="POST">
+                            <button type="submit" class="btn-toggle"><%= todo.completed ? 'Hoàn tác' : 'Xong' %></button>
+                        </form>
+                        <form action="/delete/<%= todo.id %>" method="POST">
+                            <button type="submit" class="btn-delete">Xóa</button>
+                        </form>
+                    </div>
+                </li>
+            <% }) %>
+        </ul>
+    </div>
+</body>
+</html>
